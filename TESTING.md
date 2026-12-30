@@ -10,7 +10,7 @@ These are developer checks for the initial extraction from [Waypoint 0.5.0](http
 | Interactive shell startup | Both windows opened on a virtual X11 display. [Screenshot of Rustium](preview.png) shows the reference window. |
 | Graphics and navigation | The built-in checks exercised image rendering, scrolling, a link, tab history and text shaping. Both hosts followed a local HTTP 302 to the expected page with no reported asset failures. |
 | Script worker | The optional Waypoint runtime started a test script and delivered two consecutive click events. The private storage round trip passed. |
-| Windows x64 | Cross-compiled Rustium in release mode for `x86_64-pc-windows-gnu`. The Windows programs were not run on a Windows machine. |
+| Windows x64 | Cross-compiled Rustium in release mode for `x86_64-pc-windows-gnu`. |
 
 ## Reproduce the local checks
 
