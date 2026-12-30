@@ -1,0 +1,8 @@
+/target/
+/rustium.png
+/start.png
+/guide.png
+/.vs/
+*.pdb
+*.log
+.DS_Store
