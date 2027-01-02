@@ -1,8 +1,8 @@
 /target/
-/rustium.png
-/start.png
-/guide.png
+**/target/
 /.vs/
-*.pdb
-*.log
 .DS_Store
+Thumbs.db
+/dist/
+/build/
+/Waypoint-Setup-x64.exe

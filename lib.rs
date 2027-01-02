@@ -1,15 +1,9 @@
-//! Rustium browser engine. Use Engine and WebView, or integrate the lower-level page and navigation APIs.
+//! Public Rustium 0.6.0 host API. Both hosts link the same engine implementation.
 #![forbid(unsafe_code)]
-pub mod checks;
-pub mod demo;
-pub mod nav;
-pub mod net;
-pub mod page;
-pub type Result<T> = std::result::Result<T, String>;
-pub mod bridge;
-pub mod live;
-#[path = "rustium.rs"]
-mod engine;
-pub use engine::*;
+pub use browser_shell::{
+    Result, bridge, checks, demo, filter, live, nav, net, page, reader,
+    rustium::*,
+};
 pub use url::Url;
 pub use waypoint_storage as storage;
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

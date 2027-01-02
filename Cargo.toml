@@ -1,61 +1,31 @@
 [package]
-name = "rustium"
-version = "0.5.0"
-edition = "2024"
-rust-version = "1.100"
-description = "Rustium browser engine and embedding API"
-repository = "https://github.com/pramit-maity/Rustium"
-license-file = "LICENSE"
-publish = false
-autobins = false
-default-run = "rustium"
+name="rustium"
+version="0.6.0"
+edition="2024"
+rust-version="1.100"
+publish=false
+license-file="LICENSE"
+autobins=false
+description="Rustium engine host API for the Waypoint 0.7.0 source bundle"
+default-run="rustium-shot"
 
 [lib]
-path = "lib.rs"
+path="lib.rs"
 
 [[bin]]
-name = "rustium"
-path = "reference.rs"
-required-features = ["desktop"]
+name="rustium-shot"
+path="snapshot.rs"
 
-[[bin]]
-name = "waypoint-image"
-path = "image_worker.rs"
-
-[[bin]]
-name = "rustium-shot"
-path = "snapshot.rs"
-
-[features]
-default = ["desktop"]
-desktop = ["dep:eframe", "dep:winit", "dep:rfd"]
+[[example]]
+name="embed"
+path="example.rs"
 
 [dependencies]
-eframe = {version="=0.32.3", optional=true, default-features=false, features=["glow","default_fonts","x11"]}
-winit = {version="0.30",optional=true,default-features=false,features=["x11","rwh_06"]}
-url = "2.5"
-encoding_rs = "0.8"
-base64 = "0.23"
-percent-encoding = "2"
-blitz-dom = {version="=0.3.0-beta.8", default-features=false, features=["floats","complex-scripts","writing-mode","text-transform-icu","system-fonts","svg"]}
-blitz-html = {version="=0.3.0-beta.8", default-features=false}
-blitz-traits = "=0.3.0-beta.8"
-image = {version = "0.25", default-features=false,features=["png","jpeg","gif","webp","ico","bmp"]}
-data-url = "0.3"
-serde = {version="1",features=["derive"]}
-serde_json = "1"
-
-tokio = { version = "1", features = ["rt-multi-thread","net","time"] }
-
-browser-loader = { git = "https://github.com/pramit-maity/waypoint-loader", rev = "91ff6d9c8076ecec1ce052a60ec68ae478843eb0" }
-browser-css = { git = "https://github.com/pramit-maity/waypoint-css", rev = "ca12612b4b6a4565487f3956378851ab59f07f07" }
-browser-dom = { git = "https://github.com/pramit-maity/waypoint-dom", rev = "50c9a099a993b05a0597ae44181819c9ad6e0e9d" }
-browser-layout = { git = "https://github.com/pramit-maity/waypoint-layout", rev = "79a66ddba4d0618171184ad1facc686f78cbbd1f" }
-browser-text = { git = "https://github.com/pramit-maity/waypoint-text", rev = "08af92738968b44587eb2830fafbbd02af94b2ab" }
-browser-image = { git = "https://github.com/pramit-maity/waypoint-image", rev = "d8bbba467d157d44543c5e4a18494726c289bb5a" }
-browser-compositor = { git = "https://github.com/pramit-maity/waypoint-compositor", rev = "5905d128378b2a6839d294a34b78b0f9aa6992a6" }
-browser-paint = { git = "https://github.com/pramit-maity/waypoint-paint", rev = "ffc61e0c8eb57f705107e254a698c978d3eea797", features = ["desktop"] }
-waypoint-storage = { git = "https://github.com/pramit-maity/waypoint-storage", rev = "afdd30cf06c0af504e9045596bd3f23897d6b141", default-features = false }
+serde_json="1"
+browser-shell={version="=0.7.0",path="components/browser-shell"}
+url="2.5"
+waypoint-storage={path="components/browser-storage",default-features=false}
+image={version="0.25",default-features=false,features=["png"]}
 
 [profile.dev]
 debug = 0
@@ -70,19 +40,10 @@ codegen-units = 128
 [profile.dev.package.vello_cpu]
 opt-level = 1
 
-[target.'cfg(target_os = "linux")'.dependencies]
-fontique = {version="0.14",default-features=false,features=["fontconfig-dlopen"]}
-
-[dependencies.getrandom]
-version="0.4"
-[dependencies.tempfile]
-version="3"
-[target.'cfg(windows)'.dependencies]
-rfd={optional=true,version="0.15",default-features=false}
-windows-sys={version="0.61",features=["Win32_Foundation","Win32_Security_Cryptography","Win32_System_Memory","Win32_UI_WindowsAndMessaging"]}
 [patch.crates-io]
-stylo = { git = "https://github.com/pramit-maity/waypoint-layout", rev = "79a66ddba4d0618171184ad1facc686f78cbbd1f" }
-blitz-dom = { git = "https://github.com/pramit-maity/waypoint-layout", rev = "79a66ddba4d0618171184ad1facc686f78cbbd1f" }
-taffy = { git = "https://github.com/pramit-maity/waypoint-layout", rev = "79a66ddba4d0618171184ad1facc686f78cbbd1f" }
-stylo_taffy = { git = "https://github.com/pramit-maity/waypoint-layout", rev = "79a66ddba4d0618171184ad1facc686f78cbbd1f" }
-parley = { git = "https://github.com/pramit-maity/waypoint-layout", rev = "79a66ddba4d0618171184ad1facc686f78cbbd1f" }
+gpui_renderer_d3d11 = { path = "components/browser-shell/vendor/gpui_renderer_d3d11" }
+stylo = { path = "components/browser-layout/vendor/stylo" }
+blitz-dom = {path="components/browser-layout/vendor/blitz-dom"}
+taffy = {path="components/browser-layout/vendor/taffy"}
+stylo_taffy = {path="components/browser-layout/vendor/stylo_taffy"}
+parley = { path = "components/browser-layout/vendor/parley" }
