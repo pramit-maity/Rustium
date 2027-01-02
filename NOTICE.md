@@ -1,6 +1,6 @@
-# Rustium 0.6.0 source and rights
+# Rustium 0.7.0 source and rights
 
-This release packages the same browser components as [Waypoint 0.7.0](https://github.com/pramit-maity/waypoint-browser/tree/0.7.0). The root manifest resolves the shared sources in this checkout.
+This release packages the same browser components as [Waypoint 0.8.0](https://github.com/pramit-maity/waypoint-browser/tree/0.8.0). The root manifest resolves the shared sources in this checkout.
 
 - Original Rustium code, including the embedding interface and headless host, retains the [Rustium permission license](LICENSE).
 - Waypoint code keeps its [own license](WAYPOINT-LICENSE.txt). Component-specific licenses and third-party terms remain in their folders.
